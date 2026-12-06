@@ -1,5 +1,7 @@
 import { GettingStartedOpenedSection } from '@/getting-started/components/GettingStartedOpenedSection';
 import { useActiveNavigationMenuTab } from '@/navigation-menu-item/display/hooks/useActiveNavigationMenuTab';
+import { useIsHomeNavigationMenuTabHidden } from '@/navigation-menu-item/display/hooks/useIsHomeNavigationMenuTabHidden';
+import { MainNavigationDrawerEmptyState } from '@/navigation/components/MainNavigationDrawerEmptyState';
 import { NavigationDrawerOpenedSection } from '@/navigation-menu-item/display/sections/components/NavigationDrawerOpenedSection';
 import { NavigationDrawerWorkspaceSectionSkeletonLoader } from '@/object-metadata/components/NavigationDrawerWorkspaceSectionSkeletonLoader';
 import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
@@ -43,6 +45,7 @@ const StyledScrollableItemsContainer = styled.div`
 
 export const MainNavigationDrawerScrollableItems = () => {
   const activeNavigationMenuTab = useActiveNavigationMenuTab();
+  const isHomeNavigationMenuTabHidden = useIsHomeNavigationMenuTabHidden();
   const isCustomizableSidebarEnabled = useIsFeatureEnabled(
     FeatureFlagKey.IS_CUSTOMIZABLE_SIDEBAR_ENABLED,
   );
@@ -60,6 +63,10 @@ export const MainNavigationDrawerScrollableItems = () => {
         </Suspense>
       </StyledScrollableItemsContainer>
     );
+  }
+
+  if (isHomeNavigationMenuTabHidden) {
+    return <MainNavigationDrawerEmptyState />;
   }
 
   return (
