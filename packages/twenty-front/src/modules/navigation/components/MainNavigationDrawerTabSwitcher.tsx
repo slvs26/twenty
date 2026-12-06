@@ -8,6 +8,7 @@ import { isDefined } from 'twenty-shared/utils';
 import { isLayoutCustomizationModeEnabledState } from '@/layout-customization/states/isLayoutCustomizationModeEnabledState';
 import { useActiveNavigationMenuTab } from '@/navigation-menu-item/display/hooks/useActiveNavigationMenuTab';
 import { useGetNavigationMenuTabAttentionLabel } from '@/navigation-menu-item/display/hooks/useGetNavigationMenuTabAttentionLabel';
+import { useIsHomeNavigationMenuTabHidden } from '@/navigation-menu-item/display/hooks/useIsHomeNavigationMenuTabHidden';
 import { useNavigationMenuChatAttention } from '@/navigation-menu-item/display/hooks/useNavigationMenuChatAttention';
 import { useWorkspaceNavigationMenuContainers } from '@/navigation-menu-item/display/hooks/useWorkspaceNavigationMenuContainers';
 import { MainNavigationDrawerAddTabButton } from '@/navigation/components/MainNavigationDrawerAddTabButton';
@@ -87,6 +88,7 @@ export const MainNavigationDrawerTabSwitcher = ({
     containerId: null,
   });
   const activeNavigationMenuTab = useActiveNavigationMenuTab();
+  const isHomeNavigationMenuTabHidden = useIsHomeNavigationMenuTabHidden();
   const { getTabChatAttention, unreadOpenThreadCount } =
     useNavigationMenuChatAttention();
   const getNavigationMenuTabAttentionLabel =
@@ -243,13 +245,17 @@ export const MainNavigationDrawerTabSwitcher = ({
         }
 
         return [
-          <MainNavigationDrawerTabDropTarget key={drawerTab} tabId={null}>
-            <MainNavigationDrawerHomeTabMenu
-              tabButton={drawerTabButton}
-              isActive={isActive}
-              onSelect={() => switchNavigationDrawerTab(drawerTab)}
-            />
-          </MainNavigationDrawerTabDropTarget>,
+          ...(isHomeNavigationMenuTabHidden
+            ? []
+            : [
+                <MainNavigationDrawerTabDropTarget key={drawerTab} tabId={null}>
+                  <MainNavigationDrawerHomeTabMenu
+                    tabButton={drawerTabButton}
+                    isActive={isActive}
+                    onSelect={() => switchNavigationDrawerTab(drawerTab)}
+                  />
+                </MainNavigationDrawerTabDropTarget>,
+              ]),
           ...visibleNavigationMenuTabs.map((tab, index) => {
             const isTabActive = activeNavigationMenuTab?.id === tab.id;
 
